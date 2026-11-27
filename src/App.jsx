@@ -1,15 +1,18 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
-// Components
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import ProtectedRoute from "./components/ProtectedRoute";
+import WorkspaceLayout from "./components/WorkspaceLayout";
 
 // Pages
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import CareerProfile from "./pages/CareerProfile";
 import ResumeAnalysis from "./pages/ResumeAnalysis";
 import SkillGap from "./pages/SkillGap";
 import CareerRecommendations from "./pages/CareerRecommendations";
@@ -21,33 +24,22 @@ import RecruiterDashboard from "./pages/RecruiterDashboard";
 function App() {
   return (
     <BrowserRouter>
+
       <Routes>
 
-        {/* Public Routes */}
-
-        <Route
-          path="/"
-          element={
-            <>
-              <Navbar />
-              <Home />
-              <Footer />
-            </>
-          }
-        />
-
+        {/* Public Pages */}
+        <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
-
         <Route path="/register" element={<Register />} />
 
+        {/* Workspace Layout */}
+        <Route element={<WorkspaceLayout />}>
 
-        {/* Protected Student and Recruiter Routes */}
-
-        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<Dashboard />} />
 
           <Route
-            path="/dashboard"
-            element={<Dashboard />}
+            path="/career-profile"
+            element={<CareerProfile />}
           />
 
           <Route
@@ -55,30 +47,18 @@ function App() {
             element={<ResumeAnalysis />}
           />
 
-          <Route
-            path="/skill-gap"
-            element={<SkillGap />}
-          />
+          <Route path="/skill-gap" element={<SkillGap />} />
 
           <Route
             path="/careers"
             element={<CareerRecommendations />}
           />
 
-          <Route
-            path="/roadmap"
-            element={<LearningRoadmap />}
-          />
+          <Route path="/roadmap" element={<LearningRoadmap />} />
 
-          <Route
-            path="/progress"
-            element={<Progress />}
-          />
+          <Route path="/progress" element={<Progress />} />
 
-          <Route
-            path="/assessment"
-            element={<Assessment />}
-          />
+          <Route path="/assessment" element={<Assessment />} />
 
           <Route
             path="/recruiter-dashboard"
@@ -87,15 +67,11 @@ function App() {
 
         </Route>
 
-
-        {/* Unknown Routes */}
-
-        <Route
-          path="*"
-          element={<Navigate to="/" replace />}
-        />
+        {/* Invalid URL */}
+        <Route path="*" element={<Navigate to="/" replace />} />
 
       </Routes>
+
     </BrowserRouter>
   );
 }

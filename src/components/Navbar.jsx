@@ -1,26 +1,43 @@
-import { Link } from "react-router-dom";
-import { GraduationCap, UserCircle } from "lucide-react";
+import { NavLink } from "react-router-dom";
+import { GraduationCap } from "lucide-react";
 
 function Navbar() {
   return (
-    <nav className="bg-white shadow-md px-8 py-4 flex justify-between items-center">
+    <nav className="bg-white shadow px-6 py-4 flex justify-between items-center">
 
-      <Link to="/" className="flex items-center gap-2">
-        <GraduationCap size={32} className="text-purple-600" />
-        <h1 className="text-2xl font-bold text-gray-800">
+      <NavLink to="/" className="flex items-center gap-2">
+        <GraduationCap className="text-blue-600" size={30} />
+
+        <span className="text-2xl font-bold text-blue-600">
           SkillBridge
-        </h1>
-      </Link>
+        </span>
+      </NavLink>
 
-      <div className="flex items-center gap-6 text-gray-600">
-        <Link to="/dashboard">Dashboard</Link>
-        <Link to="/resume-analysis">Resume Analysis</Link>
-        <Link to="/skill-gap">Skill Gap</Link>
-        <Link to="/roadmap">Roadmap</Link>
+      <div className="flex items-center gap-6">
 
-        <UserCircle size={28} className="text-purple-600" />
+        <NavLink
+          to="/dashboard"
+          className={({ isActive }) =>
+            isActive
+              ? "text-blue-600 font-semibold"
+              : "text-gray-600 hover:text-blue-600"
+          }
+        >
+          Dashboard
+        </NavLink>
+
+        <NavLink
+          to="/career-profile"
+          className={({ isActive }) =>
+            isActive
+              ? "text-blue-600 font-semibold"
+              : "text-gray-600 hover:text-blue-600"
+          }
+        >
+          Career Profile
+        </NavLink>
+
       </div>
-
     </nav>
   );
 }
