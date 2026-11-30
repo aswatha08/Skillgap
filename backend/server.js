@@ -3,41 +3,60 @@ const cors = require("cors");
 const helmet = require("helmet");
 require("dotenv").config();
 
+const connectDB = require("./config/db");
+
+const userRoutes = require("./routes/userRoutes");
+const taskRoutes = require("./routes/taskRoutes");
+
+const {
+    notFound,
+    errorHandler
+} = require("./middleware/errorMiddleware");
+
 const app = express();
 
-// 1. Helmet security middleware
+// Connect MongoDB
+connectDB();
+
+// Security middleware
 app.use(helmet());
 
-// 2. CORS configuration
-const allowedOrigins = [
-  "http://localhost:5173"
-];
-
+// CORS configuration
 app.use(cors({
-  origin: allowedOrigins,
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  allowedHeaders: ["Content-Type", "Authorization"]
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
-// 3. JSON middleware
+// Parse JSON
 app.use(express.json());
 
-// 4. Home route
+// Home route
 app.get("/", (req, res) => {
-  res.send("Welcome to SkillBridge Backend!");
+    res.send("Welcome to SkillBridge API");
 });
 
-// 5. Health check API
+// Health check
 app.get("/api/health", (req, res) => {
-  res.json({
-    success: true,
-    message: "SkillBridge API is running successfully!"
-  });
+    res.status(200).json({
+        success: true,
+        message: "SkillBridge API is running"
+    });
 });
 
-// 6. Start server
+// User routes
+app.use("/api/users", userRoutes);
+
+// Task routes
+app.use("/api/tasks", taskRoutes);
+
+// Error middleware (must come after routes)
+app.use(notFound);
+app.use(errorHandler);
+
+// Start server
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`SkillBridge server running on port ${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
